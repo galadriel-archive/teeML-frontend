@@ -1,6 +1,4 @@
-# Example minting dapp
-
-This is a demo app for [Galadriel](https://galadriel.com) 
+# teeML explanation frontend
 
 To see the contracts this app uses check this repo: [Contracts](https://github.com/galadriel-ai/contracts)
 
