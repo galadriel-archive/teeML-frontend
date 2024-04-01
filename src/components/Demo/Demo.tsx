@@ -17,6 +17,7 @@ import ProgressBar from "@/components/ProgressBar";
 const HTML_REGULAR =
   /<(?!img|table|\/table|thead|\/thead|tbody|\/tbody|tr|\/tr|td|\/td|th|\/th|br|\/br).*?>/gi
 
+const DEFAULT_PROMPT: string = "Elves flying above the forest."
 
 interface OracleResult {
   text?: string
@@ -34,7 +35,7 @@ export const Demo = () => {
 
   const [isUnconnectedRequestMade, setIsUnconnectedRequestMade] = useState<boolean>(false)
 
-  const [message, setMessage] = useState<string>("Big ripped rat standing.")
+  const [message, setMessage] = useState<string>(DEFAULT_PROMPT)
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const [isResultLoading, setIsResultLoading] = useState<boolean>(false)
 
@@ -252,7 +253,7 @@ export const Demo = () => {
                 handleKeypress(e)
               }}
               onClick={(e) => {
-                if (message === "Big ripped rat standing.") {
+                if (message === DEFAULT_PROMPT) {
                   setMessage("")
                 }
               }}
@@ -304,6 +305,7 @@ export const Demo = () => {
                   <img
                     src={oracleResult.imageUrl}
                     alt={"Result"}
+                    className="pt-4 pb-4 md:pb-10 md:px-20 lg:px-32"
                   />
                 }
               </div>
