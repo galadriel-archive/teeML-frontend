@@ -24,7 +24,7 @@ export const Explanation = () => {
         <div className={"text-4xl " + FONT.className}>
           How the verification works?
         </div>
-        <div className="w-full bg-[#D9D9D9] p-8">
+        <div className="w-full bg-[#D9D9D9] p-4 md:p-8">
           <img
             src="/verify.svg"
             alt="Verify"
