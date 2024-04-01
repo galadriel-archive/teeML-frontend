@@ -74,7 +74,6 @@ export const Demo = () => {
   }
 
   const onGenerateConnected = async (input: string) => {
-    alert(walletProvider)
     if (!walletProvider) return
     setIsResultLoading(true)
     setOracleResult(undefined)
@@ -157,9 +156,15 @@ export const Demo = () => {
   const handleChatRequest = async (contract: Contract, input: string) => {
     const tx = await contract.startChat(input)
     const receipt = await tx.wait()
+    if (receipt) {
+      alert(JSON.stringify(receipt))
+    } else {
+      alert("NO receipt")
+    }
     if (!receipt || !receipt.status) return
     setLastTxHash(receipt.hash)
     const chatId = getChatId(receipt, contract)
+    alert(`Chat ID ${chatId}`)
     if (chatId === undefined) return
     while (true) {
       const newMessages: ChatMessage[] = await getContractMessages(contract, chatId);
