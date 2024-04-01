@@ -74,6 +74,7 @@ export const Demo = () => {
   }
 
   const onGenerateConnected = async (input: string) => {
+    alert(walletProvider)
     if (!walletProvider) return
     setIsResultLoading(true)
     setOracleResult(undefined)
