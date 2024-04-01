@@ -11,6 +11,7 @@ import ContentEditable from "react-contenteditable";
 import {ABI_DALLE} from "@/types/abis/dalle";
 import {ABI_GPT4} from "@/types/abis/gpt4";
 import {ABI_MISTRAL} from "@/types/abis/mistral";
+import ProgressBar from "@/components/ProgressBar";
 
 
 const HTML_REGULAR =
@@ -24,7 +25,7 @@ interface OracleResult {
 
 export const Demo = () => {
   const {open} = useWeb3Modal()
-  const {isConnected} = useWeb3ModalAccount()
+  const {isConnected, chainId} = useWeb3ModalAccount()
   const {walletProvider} = useWeb3ModalProvider()
 
   const [model, setModel] = useState<Model>("dalle")
@@ -44,12 +45,12 @@ export const Demo = () => {
     if (isConnected && isUnconnectedRequestMade) {
       const input = (textAreaRef.current?.innerHTML?.replace(HTML_REGULAR, '') || '')
         .replace(/(<br\s*\/?>\s*)+$/, '')
-      if (input && walletProvider) {
+      if (input && walletProvider && chainId === parseInt(process.env.NEXT_PUBLIC_CHAIN_ID || "696969")) {
         setIsUnconnectedRequestMade(false)
         onGenerateConnected(input)
       }
     }
-  }, [isConnected])
+  }, [isConnected, chainId])
 
   const onModelChanged = (newModel: Model): void => {
     setModel(newModel)
@@ -221,53 +222,65 @@ export const Demo = () => {
         onModelSelected={onModelChanged}
       />
 
-      <div className={"pt-20 text-4xl " + FONT.className}>
-        Prompt
-      </div>
-      <div className="flex flex-row w-full text-black">
-        <div
-          className="rt-TextAreaRoot rt-r-size-1 rt-variant-surface flex-1 chat-textarea bg-white"
-          style={{border: "1px solid #2B2B2B"}}
-        >
-          <ContentEditable
-            innerRef={textAreaRef}
-            style={{
-              minHeight: "50px",
-              maxHeight: "200px",
-              overflowY: "auto",
-              fontSize: "18px",
-              paddingTop: "13px",
-              paddingBottom: "13px",
-            }}
-            className="rt-TextAreaInput text-base focus:outline-none flex px-2"
-            html={message}
-            disabled={isLoading}
-            onChange={(e) => {
-              setMessage(e.target.value.replace(HTML_REGULAR, ''))
-            }}
-            onKeyDown={(e) => {
-              handleKeypress(e)
-            }}
-            onClick={(e) => {
-              if (message === "Big ripped rat standing.") {
-                setMessage("")
-              }
-            }}
-          />
-          <div className="rt-TextAreaChrome"></div>
+      <div className="pt-20 w-full">
+
+        <div className={"text-4xl " + FONT.className}>
+          Prompt
         </div>
-        <button
-          className={"flex flex-row items-center text-xl md:text-4xl gap-2 px-5 py-2 text-white duration-150 bg-[#0657E0] hover:bg-black " + FONT_BOLD.className}
-          onClick={onGenerate}
-        >
+        <div className="flex flex-row w-full pt-10 text-black">
+          <div
+            className="rt-TextAreaRoot rt-r-size-1 rt-variant-surface flex-1 chat-textarea bg-white"
+            style={{border: "1px solid #2B2B2B"}}
+          >
+            <ContentEditable
+              innerRef={textAreaRef}
+              style={{
+                minHeight: "50px",
+                maxHeight: "200px",
+                overflowY: "auto",
+                fontSize: "18px",
+                paddingTop: "13px",
+                paddingBottom: "13px",
+              }}
+              className="rt-TextAreaInput text-base focus:outline-none flex px-2"
+              html={message}
+              disabled={isLoading}
+              onChange={(e) => {
+                setMessage(e.target.value.replace(HTML_REGULAR, ''))
+              }}
+              onKeyDown={(e) => {
+                handleKeypress(e)
+              }}
+              onClick={(e) => {
+                if (message === "Big ripped rat standing.") {
+                  setMessage("")
+                }
+              }}
+            />
+            <div className="rt-TextAreaChrome"></div>
+          </div>
+          <button
+            className={"flex flex-row items-center text-xl md:text-4xl gap-2 px-5 py-2 text-white duration-150 bg-[#0657E0] hover:bg-black " + FONT_BOLD.className}
+            onClick={onGenerate}
+          >
 
-          {isLoading && <AiOutlineLoading3Quarters className="animate-spin size-4"/>}
-          Generate
-        </button>
+            {isLoading && <AiOutlineLoading3Quarters className="animate-spin size-4"/>}
+            Generate
+          </button>
+        </div>
+        <div className="w-full text-right pt-4 text-[#7A7A7A]">
+          Connect to Galadriel devnet & get tokens from <a
+          href="https://discord.gg/4UuffUbkjb"
+          target="_blank"
+          className="underline"
+        >
+          faucet
+        </a>.
+        </div>
       </div>
 
-      <div className="w-full flex flex-col md:flex-row gap-8">
-        <div className="md:basis-1/2 bg-[#2B2B2B] p-5">
+      <div className="w-full relative flex flex-col md:flex-row gap-8  bg-[#2B2B2B] p-5">
+        <div className="md:basis-3/4">
           <div className={"text-4xl text-[#03FF67] " + FONT.className}>
             Result
           </div>
@@ -276,7 +289,9 @@ export const Demo = () => {
               <div>Use the demo to see the results</div>
             }
             {isResultLoading &&
-              <AiOutlineLoading3Quarters className="animate-spin size-4 py-4 max-h-36 w-full h-full"/>
+              <div className="absolute w-full bottom-0 left-0">
+                <ProgressBar duration={15}/>
+              </div>
             }
             {oracleResult &&
               <div>
@@ -296,100 +311,68 @@ export const Demo = () => {
 
           </div>
         </div>
-
-        <div className="md:basis-1/2 p-5 text-xl border-[1px] border-[#2B2B2B]">
-          <div className={"text-4xl " + FONT.className}>
-            How it works?
-          </div>
-          <div className="pt-6 px-4 flex flex-col gap-4 text-black">
-            <div className="flex flex-row gap-4">
-              <div>1.</div>
-              <div>
-                dApp contract calls the oracle contract to make a call for an AI model — say, DALL-E.
-              </div>
-            </div>
-            <div className="flex flex-row gap-4">
-              <div>2.</div>
-              <div>
-                The oracle backend running inside TEE (teeML) makes a call to DALL-E API, off-chain.
-              </div>
-            </div>
-            <div className="flex flex-row gap-4">
-              <div>3.</div>
-              <div>
-                In 10-20s DALL-E API returns a result to the oracle backend.
-              </div>
-            </div>
-            <div className="flex flex-row gap-4">
-              <div>4.</div>
-              <div>
-                The oracle contract calls the callback function in your contract, containing the DALL-E response.
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="flex flex-col gap-10 md:flex-row w-full justify-between pt-8 text-[#2B2B2B]">
-        <div>
-          <div>last tx hash:</div>
+        <div className="flex flex-col gap-10 py-8 text-[#03FF67]">
           <div>
-            {lastTxHash &&
-              <a
-                href={`https://explorer.galadriel.com/transaction/${lastTxHash}`}
-                target="_blank"
-                className="underline"
-              >
-                {lastTxHash.slice(0, 12)}...
-              </a>
-            }
+            <div>tx hash:</div>
+            <div>
+              {lastTxHash &&
+                <a
+                  href={`https://explorer.galadriel.com/transaction/${lastTxHash}`}
+                  target="_blank"
+                  className="underline"
+                >
+                  {lastTxHash.slice(0, 15)}...
+                </a>
+              }
+            </div>
           </div>
-        </div>
-        <div>
-          <div>dApp contract:</div>
           <div>
-            {model === "dalle" &&
-              <a
-                href={`https://explorer.galadriel.com/contract/${process.env.NEXT_PUBLIC_DALLE_CONTRACT_ADDRESS || ""}`}
-                target="_blank"
-                className="underline"
-              >
-                {(process.env.NEXT_PUBLIC_DALLE_CONTRACT_ADDRESS || "").slice(0, 12)}...
-              </a>
-            }
-            {model === "gpt-4" &&
-              <a
-                href={`https://explorer.galadriel.com/contract/${process.env.NEXT_PUBLIC_GPT4_CONTRACT_ADDRESS || ""}`}
-                target="_blank"
-                className="underline"
-              >
-                {(process.env.NEXT_PUBLIC_GPT4_CONTRACT_ADDRESS || "").slice(0, 12)}...
-              </a>
-            }
-            {model === "gpt-4" &&
-              <a
-                href={`https://explorer.galadriel.com/contract/${process.env.NEXT_PUBLIC_MIXTRAL_CONTRACT_ADDRESS || ""}`}
-                target="_blank"
-                className="underline"
-              >
-                {(process.env.NEXT_PUBLIC_MIXTRAL_CONTRACT_ADDRESS || "").slice(0, 12)}...
-              </a>
-            }
+            <div>dApp:</div>
+            <div>
+              {model === "dalle" &&
+                <a
+                  href={`https://explorer.galadriel.com/contract/${process.env.NEXT_PUBLIC_DALLE_CONTRACT_ADDRESS || ""}`}
+                  target="_blank"
+                  className="underline"
+                >
+                  {(process.env.NEXT_PUBLIC_DALLE_CONTRACT_ADDRESS || "").slice(0, 15)}...
+                </a>
+              }
+              {model === "gpt-4" &&
+                <a
+                  href={`https://explorer.galadriel.com/contract/${process.env.NEXT_PUBLIC_GPT4_CONTRACT_ADDRESS || ""}`}
+                  target="_blank"
+                  className="underline"
+                >
+                  {(process.env.NEXT_PUBLIC_GPT4_CONTRACT_ADDRESS || "").slice(0, 15)}...
+                </a>
+              }
+              {model === "mixtral" &&
+                <a
+                  href={`https://explorer.galadriel.com/contract/${process.env.NEXT_PUBLIC_MIXTRAL_CONTRACT_ADDRESS || ""}`}
+                  target="_blank"
+                  className="underline"
+                >
+                  {(process.env.NEXT_PUBLIC_MIXTRAL_CONTRACT_ADDRESS || "").slice(0, 12)}...
+                </a>
+              }
+            </div>
           </div>
-        </div>
-        <div>
-          <div>oracle contract:</div>
           <div>
-            <a
-              href={`https://explorer.galadriel.com/contract/${process.env.NEXT_PUBLIC_ORACLE_CONTRACT_ADDRESS || ""}`}
-              target="_blank"
-              className="underline"
-            >
-              {(process.env.NEXT_PUBLIC_ORACLE_CONTRACT_ADDRESS || "").slice(0, 12)}...
-            </a>
+            <div>AI oracle:</div>
+            <div>
+              <a
+                href={`https://explorer.galadriel.com/contract/${process.env.NEXT_PUBLIC_ORACLE_CONTRACT_ADDRESS || ""}`}
+                target="_blank"
+                className="underline"
+              >
+                {(process.env.NEXT_PUBLIC_ORACLE_CONTRACT_ADDRESS || "").slice(0, 12)}...
+              </a>
 
+            </div>
           </div>
         </div>
+
       </div>
     </div>
   )

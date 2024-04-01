@@ -25,7 +25,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({duration}) => {
   }, [duration]);
 
   return (
-    <div className="w-full bg-white h-2.5 dark:bg-gray-700">
+    <div className="w-full bg-[#2B2B2B] h-2.5 dark:bg-gray-700">
       <div
         className="bg-[#00ff66] h-2.5"
         style={{width: `${progress}%`}}

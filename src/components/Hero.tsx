@@ -4,16 +4,9 @@ export const Hero = () => {
       <div className="flex flex-col gap-12">
         <Logo/>
         <div className="text-2xl text-center">
-          Galadriel’s Trusted Execution Environment for Machine Learning brings inference on-chain. It enables to query
-          open and closed-source models, in a low latency, low cost, and verifiable manner.
+          Galadriel’s Trusted Execution Environment for Machine Learning (teeML) brings AI inference on-chain. It
+          enables to query open and closed-source models, in a low latency, low cost, and verifiable manner.
         </div>
-      </div>
-      <div className="w-full">
-        <img
-          src="/explanation.svg"
-          alt="explanation"
-          className="w-full"
-        />
       </div>
     </div>
   )
