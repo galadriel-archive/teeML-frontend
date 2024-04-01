@@ -23,7 +23,7 @@ export const ModelSelection = ({activeModel, onModelSelected}: Props) => {
 
   //
   return (
-    <div className="flex flex-row items-center gap-10 text-black">
+    <div className="flex flex-col md:flex-row items-center gap-10 text-black">
       <div
         onClick={() => onNewModelSelected("dalle")}
         className="flex items-center justify-center min-w-[200px] min-h-[150px] cursor-pointer duration-150 your-element"
@@ -34,7 +34,7 @@ export const ModelSelection = ({activeModel, onModelSelected}: Props) => {
           alt="Dall-e"
         />
       </div>
-      <div className={"text-3xl " + FONT_BOLD.className}>X</div>
+      <div className={"text-3xl hidden lg:block " + FONT_BOLD.className}>X</div>
       <div
         onClick={() => onNewModelSelected("gpt-4")}
         className="flex items-center justify-center min-w-[200px] min-h-[150px] cursor-pointer duration-150"
@@ -45,7 +45,7 @@ export const ModelSelection = ({activeModel, onModelSelected}: Props) => {
           alt="gpt-4"
         />
       </div>
-      <div className={"text-3xl " + FONT_BOLD.className}>X</div>
+      <div className={"text-3xl hidden lg:block " + FONT_BOLD.className}>X</div>
       <div
         onClick={() => onNewModelSelected("mixtral")}
         className="flex items-center justify-center min-w-[200px] min-h-[150px] cursor-pointer duration-150"

@@ -1,11 +1,11 @@
 export const Hero = () => {
   return (
     <div className="flex flex-col w-full items-center gap-32 pt-16">
-      <div className="flex flex-col gap-6 max-w-[800px]">
+      <div className="flex flex-col gap-12">
         <Logo/>
         <div className="text-2xl text-center">
-          on-chain AI world’s first world’s first world’s first
-          world’s first world’s first
+          Galadriel’s Trusted Execution Environment for Machine Learning brings inference on-chain. It enables to query
+          open and closed-source models, in a low latency, low cost, and verifiable manner.
         </div>
       </div>
       <div className="w-full">
