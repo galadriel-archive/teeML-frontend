@@ -17,7 +17,7 @@ export const metadata = {
 }
 
 const plexmono = IBM_Plex_Mono(
-  {weight: "400", subsets: ["latin"]},
+  {weight: "300", subsets: ["latin"]},
 );
 
 

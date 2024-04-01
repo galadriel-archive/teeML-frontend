@@ -2,7 +2,7 @@ import {FONT} from "@/fonts/fonts";
 
 export const Explanation = () => {
   return (
-    <div className="w-full flex flex-col text-xl gap-10 pt-10 pb-32">
+    <div className="w-full flex flex-col text-xl gap-10 pt-2 pb-32">
       <div className="flex flex-col">
         <div className={"text-4xl " + FONT.className}>
           How it works?
@@ -31,15 +31,20 @@ export const Explanation = () => {
             className="w-full"
           />
         </div>
-        <div>
-          Galadriel’s <b>teeML</b> is open-sourced. To learn more & verify <a
+        <div className="w-full pt-10 text-center flex flex-col gap-2">
+          <div>
+            Galadriel’s teeML is open-sourced.
+          </div>
+          <div>
+            To learn more & verify it yourself <a
             href="https://github.com/galadriel-ai/teeML"
             target="_blank"
             className="underline"
           >
-          <b>visit our Github</b>
+            visit our Github
           </a>
-          .
+            .
+          </div>
         </div>
       </div>
     </div>

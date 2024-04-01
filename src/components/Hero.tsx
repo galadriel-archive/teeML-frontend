@@ -14,7 +14,7 @@ export const Hero = () => {
 
 const Logo = () => {
   return (
-    <svg width="100%" height="90" viewBox="0 0 458 57" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg width="100%" height="65" viewBox="0 0 458 57" fill="none" xmlns="http://www.w3.org/2000/svg">
       <link type="text/css" id="dark-mode" rel="stylesheet" href=""/>
       <style type="text/css" id="dark-mode-custom-style"/>
       <path

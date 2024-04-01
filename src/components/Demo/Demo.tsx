@@ -213,7 +213,7 @@ export const Demo = () => {
 
 
   return (
-    <div className="flex flex-col w-full items-start gap-10 pt-16">
+    <div className="flex flex-col w-full items-start gap-8">
       <div className={"text-4xl " + FONT.className}>
         Select model
       </div>
