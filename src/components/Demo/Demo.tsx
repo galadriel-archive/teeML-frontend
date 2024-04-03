@@ -319,7 +319,7 @@ export const Demo = () => {
             <div>
               {lastTxHash &&
                 <a
-                  href={`https://explorer.galadriel.com/transaction/${lastTxHash}`}
+                  href={`https://explorer.galadriel.com/tx/${lastTxHash}`}
                   target="_blank"
                   className="underline"
                 >
