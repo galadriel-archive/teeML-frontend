@@ -333,7 +333,7 @@ export const Demo = () => {
             <div>
               {model === "dalle" &&
                 <a
-                  href={`https://explorer.galadriel.com/contract/${process.env.NEXT_PUBLIC_DALLE_CONTRACT_ADDRESS || ""}`}
+                  href={`https://explorer.galadriel.com/address/${process.env.NEXT_PUBLIC_DALLE_CONTRACT_ADDRESS || ""}`}
                   target="_blank"
                   className="underline"
                 >
@@ -342,7 +342,7 @@ export const Demo = () => {
               }
               {model === "gpt-4" &&
                 <a
-                  href={`https://explorer.galadriel.com/contract/${process.env.NEXT_PUBLIC_GPT4_CONTRACT_ADDRESS || ""}`}
+                  href={`https://explorer.galadriel.com/address/${process.env.NEXT_PUBLIC_GPT4_CONTRACT_ADDRESS || ""}`}
                   target="_blank"
                   className="underline"
                 >
@@ -351,7 +351,7 @@ export const Demo = () => {
               }
               {model === "mixtral" &&
                 <a
-                  href={`https://explorer.galadriel.com/contract/${process.env.NEXT_PUBLIC_MIXTRAL_CONTRACT_ADDRESS || ""}`}
+                  href={`https://explorer.galadriel.com/address/${process.env.NEXT_PUBLIC_MIXTRAL_CONTRACT_ADDRESS || ""}`}
                   target="_blank"
                   className="underline"
                 >
@@ -364,7 +364,7 @@ export const Demo = () => {
             <div>AI oracle:</div>
             <div>
               <a
-                href={`https://explorer.galadriel.com/contract/${process.env.NEXT_PUBLIC_ORACLE_CONTRACT_ADDRESS || ""}`}
+                href={`https://explorer.galadriel.com/address/${process.env.NEXT_PUBLIC_ORACLE_CONTRACT_ADDRESS || ""}`}
                 target="_blank"
                 className="underline"
               >
