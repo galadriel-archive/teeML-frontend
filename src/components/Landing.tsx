@@ -3,6 +3,7 @@ import {Hero} from "@/components/Hero";
 import {Footer} from "@/components/Footer";
 import {Explanation} from "@/components/Explanation";
 import {Demo} from "@/components/Demo/Demo";
+import {Verification} from "@/components/Verification";
 
 
 export function Landing() {
@@ -13,6 +14,7 @@ export function Landing() {
         <Hero/>
         <Demo/>
         <Explanation/>
+        <Verification/>
       </main>
       <Footer/>
     </>

@@ -2,7 +2,7 @@ import {FONT} from "@/fonts/fonts";
 
 export const Explanation = () => {
   return (
-    <div className="w-full flex flex-col text-xl gap-10 pt-2 pb-32">
+    <div className="w-full flex flex-col text-xl gap-10 pt-2 pb-12">
       <div className="flex flex-col">
         <div className={"text-4xl " + FONT.className}>
           How it works?
