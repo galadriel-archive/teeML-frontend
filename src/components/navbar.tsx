@@ -10,7 +10,7 @@ export const Navbar = () => {
           <Link href="https://galadriel.com" target='_blank' className="px-3 py-2 rounded-md font-medium hover:underline">home</Link>
           <Link href="https://docs.galadriel.com" target='_blank' className="px-3 py-2 rounded-md font-medium hover:underline">docs</Link>
           <Link href="https://discord.gg/4UuffUbkjb" target="_blank" className="px-3 py-2 rounded-md font-medium hover:underline">faucet</Link>
-          <Link href="https://twitter.com/Galadriel_AI" target='_blank' className="px-3 py-2 rounded-md font-medium hover:underline">X.com</Link>
+          <Link href="https://twitter.com/Galadriel_AI" target='_blank' className="px-3 py-2 rounded-md font-medium hover:underline">x</Link>
         </div>
       </div>
     </nav>

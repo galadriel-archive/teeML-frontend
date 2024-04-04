@@ -223,7 +223,7 @@ export const Demo = () => {
         onModelSelected={onModelChanged}
       />
 
-      <div className="pt-20 w-full">
+      <div className="pt-20 w-full pb-20">
 
         <div className={"text-4xl " + FONT.className}>
           Prompt
@@ -280,7 +280,7 @@ export const Demo = () => {
         </div>
       </div>
 
-      <div className="w-full relative flex flex-col md:flex-row gap-8  bg-[#2B2B2B] p-5">
+      <div className="w-full relative flex flex-col md:flex-row gap-8 bg-[#2B2B2B] p-5">
         <div className="md:basis-3/4">
           <div className={"text-4xl text-[#03FF67] " + FONT.className}>
             Result

@@ -10,7 +10,7 @@ export const Footer = () => {
           target="_blank"
           className="hover:underline"
         >
-          X.com
+          Twitter
         </a>
         <a
           href="https://discord.gg/4UuffUbkjb"

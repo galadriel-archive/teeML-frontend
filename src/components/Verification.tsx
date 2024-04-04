@@ -86,11 +86,14 @@ export const Verification = () => {
 
   return (
     <div className="w-full pb-20">
-      <div className="w-full md:p-6 md:pr-12 bg-[#2B2B2B] text-[#F8F8F8]">
+      <div className={"text-4xl pb-10 " + FONT.className}>
+        Recent transactions with verified attestations
+      </div>
+      <div className="w-full md:pr-6 bg-[#2B2B2B] text-[#F8F8F8]">
         <div
-          className={"p-6 md:p-0 text-3xl " + FONT.className}
+          className="p-6 text-xl text-center text-[#9E9E9E]"
         >
-          Recent txs with verified attestation
+          Click to see more info
         </div>
         <div className="w-full min-h-[300px] pt-8 pl-1 md:pl-6 flex flex-col gap-6 max-h-[200px] overflow-y-auto">
           {isLoading && <div className="w-full pt-20">
@@ -168,6 +171,27 @@ export const Verification = () => {
             </div>
           )}
         </div>
+      </div>
+      <div
+        className="text-[#2B2B2B] pt-6"
+      >
+        These transactions have called out teeML and received cryptographic attestations which
+        prove the integrity of the execution
+      </div>
+
+      <div className={"text-4xl pt-32 pb-10 " + FONT.className}>
+        How can I verify attestations?
+      </div>
+      <div className="text-xl text-[#2B2B2B] pb-10">
+        Galadriel’s teeML is <span className="font-bold">fully open-sourced.</span><br/>
+        To learn how it works in detail and verify attestations go to <a
+        href="https://github.com/galadriel-ai/teeML"
+        target="_blank"
+        className="underline"
+      >
+        teeML Github
+      </a>
+        .
       </div>
     </div>
   )
