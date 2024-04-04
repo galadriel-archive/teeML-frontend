@@ -3,7 +3,7 @@
 import {FONT} from "@/fonts/fonts";
 import {useEffect, useRef, useState} from "react";
 import {AiOutlineLoading3Quarters} from "react-icons/ai";
-import {Checkmark} from "@/components/Icons";
+import {Checkmark, DownArrow, UpArrow} from "@/components/Icons";
 
 interface Transaction {
   hash: string
@@ -138,8 +138,17 @@ export const Verification = () => {
                 <div className="hidden md:block text-[#7A7A7A]">
                   {t.time}
                 </div>
-                <div className="block md:hidden ml-auto pt-3 text-[#7A7A7A]">
-                  {t.time}
+                <div className="flex flex-row justify-between md:hidden pt-3 text-[#7A7A7A]">
+                  <div>
+                    {openedTransaction === i ?
+                      <UpArrow/>
+                      :
+                      <DownArrow/>
+                    }
+                  </div>
+                  <div>
+                    {t.time}
+                  </div>
                 </div>
               </div>
               {openedTransaction === i &&
