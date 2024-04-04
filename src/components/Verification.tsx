@@ -95,7 +95,7 @@ export const Verification = () => {
         >
           Click to see more info
         </div>
-        <div className="w-full min-h-[300px] pt-8 pl-1 md:pl-6 flex flex-col gap-6 max-h-[200px] overflow-y-auto">
+        <div className="w-full min-h-[300px] pl-1 md:pl-6 flex flex-col gap-6 max-h-[200px] overflow-y-auto">
           {isLoading && <div className="w-full pt-20">
             <AiOutlineLoading3Quarters className="animate-spin size-4 h-24 w-24 mx-auto"/>
           </div>}
