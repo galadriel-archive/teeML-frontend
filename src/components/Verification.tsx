@@ -104,13 +104,13 @@ export const Verification = () => {
 
   return (
     <div className="w-full pb-20">
-      <div className="w-full p-6 pr-12 bg-[#2B2B2B] text-[#F8F8F8]">
+      <div className="w-full md:p-6 md:pr-12 bg-[#2B2B2B] text-[#F8F8F8]">
         <div
-          className={"text-3xl " + FONT.className}
+          className={"p-6 md:p-0 text-3xl " + FONT.className}
         >
           Recent txs with verified attestation
         </div>
-        <div className="w-full min-h-[300px] pt-8 md:pl-6 flex flex-col gap-6 max-h-[200px] overflow-y-auto">
+        <div className="w-full min-h-[300px] pt-8 pl-1 md:pl-6 flex flex-col gap-6 max-h-[200px] overflow-y-auto">
           {isLoading && <div className="w-full pt-20">
             <AiOutlineLoading3Quarters className="animate-spin size-4 h-24 w-24 mx-auto"/>
           </div>}
@@ -128,7 +128,12 @@ export const Verification = () => {
               >
                 <div className="flex flex-row gap-4">
                   <Checkmark/>
-                  {getSlicedTxHash(t.hash)}
+                  <div className="hidden md:flex">
+                    {getSlicedTxHash(t.hash)}
+                  </div>
+                  <div className="flex md:hidden">
+                    {t.hash.slice(0, 8)}...{t.hash.slice(-4)}
+                  </div>
                 </div>
                 <div className="hidden md:block text-[#7A7A7A]">
                   {t.time}
@@ -143,11 +148,11 @@ export const Verification = () => {
                     <div>
                       see transaction:
                     </div>
-                    <div className="pl-10">
+                    <div className="md:pl-10">
                       <a
                         href={`https://explorer.galadriel.com/tx/${t.hash}`}
                         target="_blank"
-                        className="text-[#5494FF] underline"
+                        className="text-[#5494FF] underline break-all"
                       >
                         explorer.galadriel.com/tx/{getSlicedTxHash(t.hash)}
                       </a>
@@ -157,7 +162,7 @@ export const Verification = () => {
                     <div>
                       to verify tx attestation:
                     </div>
-                    <div className="pl-10">
+                    <div className="md:pl-10">
                       <a
                         href="https://github.com/galadriel-ai/teeML/tree/main/verify"
                         target="_blank"
