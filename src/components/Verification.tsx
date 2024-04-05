@@ -60,20 +60,31 @@ export const Verification = () => {
 
   function formatDateString(dateString: string): string {
     const date = new Date(dateString);
+    // Options for formatting the date and time
+    const dateTimeOptions: Intl.DateTimeFormatOptions = {
+      year: 'numeric',
+      month: 'short',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true, // Use 12-hour format
+    };
 
-    // Padding function to add leading zeros if necessary
-    const pad = (num: number) => num.toString().padStart(2, '0');
+    // Options for formatting the timezone
+    const timeZoneOptions: Intl.DateTimeFormatOptions = {
+      timeZoneName: 'shortOffset', // Short offset, e.g., "+03:00"
+    };
 
-    const hours = pad(date.getUTCHours());
-    const minutes = pad(date.getUTCMinutes());
-    const day = pad(date.getUTCDate());
+    // Format the date and time
+    const formattedDateTime = new Intl.DateTimeFormat('en-US', dateTimeOptions).format(date);
 
-    // Array of month names
-    const months = ["January", "February", "March", "April", "May", "June",
-      "July", "August", "September", "October", "November", "December"];
-    const month = months[date.getUTCMonth()]; // getUTCMonth() returns 0 for January, 1 for February, etc.
+    // Format the timezone
+    const formattedTimeZone = new Intl.DateTimeFormat('en-US', timeZoneOptions).format(date).split(' ')[1]; // Extracting the timezone part
 
-    return `${hours}:${minutes} ${day} ${month}`;
+    // Construct the final string
+    return `${formattedDateTime} ${formattedTimeZone}`.replaceAll(',', ''); // Remove the comma
+
   }
 
   const onOpenTransaction = (i: number): void => {
@@ -175,8 +186,8 @@ export const Verification = () => {
       <div
         className="text-[#2B2B2B] pt-6"
       >
-        These transactions have called out teeML and received cryptographic attestations which
-        prove the integrity of the execution
+        These transactions have used teeML and received cryptographic attestations which prove the integrity of the
+        execution.
       </div>
 
       <div className={"text-4xl pt-32 pb-10 " + FONT.className}>

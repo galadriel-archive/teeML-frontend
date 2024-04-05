@@ -5,15 +5,20 @@ export const Hero = () => {
         <Logo/>
         <div className="text-2xl text-center">
           Galadriel’s Trusted Execution Environment for Machine Learning (teeML) brings AI inference on-chain. It
-          enables to query open and closed-source models, in a low latency, low cost, and verifiable manner. It’s
+          enables querying open and closed-source models, in a low latency, low cost, and verifiable manner. It’s
           fully <a
           href="https://github.com/galadriel-ai/teeML"
           target="_blank"
           className="underline"
         >
-          open-sourced
-        </a>
-          .
+          open-source
+        </a> and step one in our <a
+          href="https://docs.galadriel.com/roadmap"
+          target="_blank"
+          className="underline"
+        >
+          roadmap
+        </a> of building verifiable AI.
         </div>
       </div>
     </div>
