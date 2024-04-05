@@ -7,7 +7,7 @@ import {Checkmark, DownArrow, UpArrow} from "@/components/Icons";
 
 interface Transaction {
   hash: string
-  time: string
+  timestamp: string
 }
 
 export const Verification = () => {
@@ -46,7 +46,7 @@ export const Verification = () => {
           if (i.to?.is_contract) {
             queriedTransactions.push({
               hash: i.hash,
-              time: formatDateString(i.timestamp),
+              timestamp: i.timestamp,
             })
           }
         })
@@ -84,7 +84,24 @@ export const Verification = () => {
 
     // Construct the final string
     return `${formattedDateTime} ${formattedTimeZone}`.replaceAll(',', ''); // Remove the comma
+  }
 
+  function formatDateStringMobile(dateString: string): string {
+    const date = new Date(dateString);
+
+    // Padding function to add leading zeros if necessary
+    const pad = (num: number) => num.toString().padStart(2, '0');
+
+    const hours = pad(date.getUTCHours());
+    const minutes = pad(date.getUTCMinutes());
+    const day = pad(date.getUTCDate());
+
+    // Array of month names
+    const months = ["January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"];
+    const month = months[date.getUTCMonth()]; // getUTCMonth() returns 0 for January, 1 for February, etc.
+
+    return `${hours}:${minutes} ${day} ${month}`;
   }
 
   const onOpenTransaction = (i: number): void => {
@@ -132,7 +149,7 @@ export const Verification = () => {
                   </div>
                 </div>
                 <div className="hidden md:block text-[#7A7A7A]">
-                  {t.time}
+                  {formatDateString(t.timestamp)}
                 </div>
                 <div className="flex flex-row justify-between md:hidden pt-3 text-[#7A7A7A]">
                   <div>
@@ -143,7 +160,7 @@ export const Verification = () => {
                     }
                   </div>
                   <div>
-                    {t.time}
+                    {formatDateStringMobile(t.timestamp)}
                   </div>
                 </div>
               </div>
