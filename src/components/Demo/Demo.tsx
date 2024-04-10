@@ -271,7 +271,7 @@ export const Demo = () => {
         </div>
         <div className="w-full text-right pt-4 text-[#7A7A7A]">
           Connect to Galadriel devnet & get tokens from <a
-          href="https://discord.gg/4UuffUbkjb"
+          href="https://docs.galadriel.com/faucet"
           target="_blank"
           className="underline"
         >
