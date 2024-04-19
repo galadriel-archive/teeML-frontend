@@ -1,4 +1,4 @@
-export type Model = "dalle" | "gpt-4" | "mixtral"
+export type Model = "dalle" | "gpt-4" | "mixtral" | "llama3"
 
 export type ChatRole = 'assistant' | 'user' | 'system'
 

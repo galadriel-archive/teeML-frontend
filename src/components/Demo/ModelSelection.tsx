@@ -23,39 +23,100 @@ export const ModelSelection = ({activeModel, onModelSelected}: Props) => {
 
   //
   return (
-    <div className="flex flex-col md:flex-row items-center gap-10 text-black">
-      <div
-        onClick={() => onNewModelSelected("dalle")}
-        className="flex items-center justify-center min-w-[200px] min-h-[150px] cursor-pointer duration-150 your-element"
-        style={activeModel === "dalle" ? {...boxStyle, ...activeStyle} : boxStyle}
-      >
-        <img
-          src="/models/dalle.svg"
-          alt="Dall-e"
-        />
+    <>
+      <div className="flex flex-col md:hidden lg:flex lg:flex-row items-center gap-10 text-black">
+        <div
+          onClick={() => onNewModelSelected("dalle")}
+          className="flex items-center justify-center min-w-[200px] min-h-[150px] cursor-pointer duration-150 your-element"
+          style={activeModel === "dalle" ? {...boxStyle, ...activeStyle} : boxStyle}
+        >
+          <img
+            src="/models/dalle.svg"
+            alt="Dall-e"
+          />
+        </div>
+        {/*<div className={"text-3xl hidden lg:block " + FONT_BOLD.className}>X</div>*/}
+        <div
+          onClick={() => onNewModelSelected("gpt-4")}
+          className="flex items-center justify-center min-w-[200px] min-h-[150px] cursor-pointer duration-150"
+          style={activeModel === "gpt-4" ? {...boxStyle, ...activeStyle} : boxStyle}
+        >
+          <img
+            src="/models/gpt4.svg"
+            alt="gpt-4"
+          />
+        </div>
+        {/*<div className={"text-3xl hidden lg:block " + FONT_BOLD.className}>X</div>*/}
+        <div
+          onClick={() => onNewModelSelected("mixtral")}
+          className="flex items-center justify-center min-w-[200px] min-h-[150px] cursor-pointer duration-150"
+          style={activeModel === "mixtral" ? {...boxStyle, ...activeStyle} : boxStyle}
+        >
+          <img
+            src="/models/groq.svg"
+            alt="Mistral"
+          />
+        </div>
+        {/*<div className={"text-3xl hidden lg:block " + FONT_BOLD.className}>X</div>*/}
+        <div
+          onClick={() => onNewModelSelected("llama3")}
+          className="flex items-center justify-center min-w-[200px] min-h-[150px] cursor-pointer duration-150"
+          style={activeModel === "llama3" ? {...boxStyle, ...activeStyle} : boxStyle}
+        >
+          <img
+            src="/models/llama3.svg"
+            alt="Llama"
+            className="max-w-[138px]"
+          />
+        </div>
       </div>
-      <div className={"text-3xl hidden lg:block " + FONT_BOLD.className}>X</div>
-      <div
-        onClick={() => onNewModelSelected("gpt-4")}
-        className="flex items-center justify-center min-w-[200px] min-h-[150px] cursor-pointer duration-150"
-        style={activeModel === "gpt-4" ? {...boxStyle, ...activeStyle} : boxStyle}
-      >
-        <img
-          src="/models/gpt4.svg"
-          alt="gpt-4"
-        />
+
+      <div className="hidden lg:hidden md:flex md:flex-row items-center gap-10 text-black">
+        <div
+          onClick={() => onNewModelSelected("dalle")}
+          className="flex items-center justify-center min-w-[200px] min-h-[150px] cursor-pointer duration-150 your-element"
+          style={activeModel === "dalle" ? {...boxStyle, ...activeStyle} : boxStyle}
+        >
+          <img
+            src="/models/dalle.svg"
+            alt="Dall-e"
+          />
+        </div>
+        <div
+          onClick={() => onNewModelSelected("gpt-4")}
+          className="flex items-center justify-center min-w-[200px] min-h-[150px] cursor-pointer duration-150"
+          style={activeModel === "gpt-4" ? {...boxStyle, ...activeStyle} : boxStyle}
+        >
+          <img
+            src="/models/gpt4.svg"
+            alt="gpt-4"
+          />
+        </div>
       </div>
-      <div className={"text-3xl hidden lg:block " + FONT_BOLD.className}>X</div>
-      <div
-        onClick={() => onNewModelSelected("mixtral")}
-        className="flex items-center justify-center min-w-[200px] min-h-[150px] cursor-pointer duration-150"
-        style={activeModel === "mixtral" ? {...boxStyle, ...activeStyle} : boxStyle}
-      >
-        <img
-          src="/models/groq.svg"
-          alt="Mistral"
-        />
+
+      <div className="hidden lg:hidden md:flex md:flex-row items-center gap-10 text-black">
+        <div
+          onClick={() => onNewModelSelected("mixtral")}
+          className="flex items-center justify-center min-w-[200px] min-h-[150px] cursor-pointer duration-150"
+          style={activeModel === "mixtral" ? {...boxStyle, ...activeStyle} : boxStyle}
+        >
+          <img
+            src="/models/groq.svg"
+            alt="Mistral"
+          />
+        </div>
+        <div
+          onClick={() => onNewModelSelected("llama3")}
+          className="flex items-center justify-center min-w-[200px] min-h-[150px] cursor-pointer duration-150"
+          style={activeModel === "llama3" ? {...boxStyle, ...activeStyle} : boxStyle}
+        >
+          <img
+            src="/models/llama3.svg"
+            alt="Llama"
+            className="max-w-[138px]"
+          />
+        </div>
       </div>
-    </div>
+    </>
   )
 }

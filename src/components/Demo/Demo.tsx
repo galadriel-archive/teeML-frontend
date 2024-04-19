@@ -92,6 +92,9 @@ export const Demo = () => {
       } else if (model === "mixtral") {
         contract = new Contract(process.env.NEXT_PUBLIC_MIXTRAL_CONTRACT_ADDRESS || "", ABI_MISTRAL, signer)
         await handleChatRequest(contract, input)
+      } else if (model === "llama3") {
+        contract = new Contract(process.env.NEXT_PUBLIC_LLAMA_CONTRACT_ADDRESS || "", ABI_MISTRAL, signer)
+        await handleChatRequest(contract, input)
       }
     } catch (e) {
       console.log(e)
@@ -356,6 +359,15 @@ export const Demo = () => {
                   className="underline"
                 >
                   {(process.env.NEXT_PUBLIC_MIXTRAL_CONTRACT_ADDRESS || "").slice(0, 12)}...
+                </a>
+              }
+              {model === "llama3" &&
+                <a
+                  href={`https://explorer.galadriel.com/address/${process.env.NEXT_PUBLIC_MIXTRAL_CONTRACT_ADDRESS || ""}`}
+                  target="_blank"
+                  className="underline"
+                >
+                  {(process.env.NEXT_PUBLIC_LLAMA_CONTRACT_ADDRESS || "").slice(0, 12)}...
                 </a>
               }
             </div>
