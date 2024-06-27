@@ -25,7 +25,7 @@ export const ModelSelection = ({activeModel, onModelSelected}: Props) => {
       <div className="flex flex-row flex-wrap items-center gap-10 text-black">
         <div
           onClick={() => onNewModelSelected("dalle")}
-          className="flex items-center justify-center min-w-[200px] min-h-[150px] cursor-pointer duration-150 your-element"
+          className="flex items-center justify-center min-w-[190px] min-h-[150px] cursor-pointer duration-150 your-element"
           style={activeModel === "dalle" ? {...boxStyle, ...activeStyle} : boxStyle}
         >
           <img
@@ -36,7 +36,7 @@ export const ModelSelection = ({activeModel, onModelSelected}: Props) => {
         {/*<div className={"text-3xl hidden lg:block " + FONT_BOLD.className}>X</div>*/}
         <div
           onClick={() => onNewModelSelected("gpt-4")}
-          className="flex items-center justify-center min-w-[200px] min-h-[150px] cursor-pointer duration-150"
+          className="flex items-center justify-center min-w-[190px] min-h-[150px] cursor-pointer duration-150"
           style={activeModel === "gpt-4" ? {...boxStyle, ...activeStyle} : boxStyle}
         >
           <img
@@ -47,7 +47,7 @@ export const ModelSelection = ({activeModel, onModelSelected}: Props) => {
         {/*<div className={"text-3xl hidden lg:block " + FONT_BOLD.className}>X</div>*/}
         <div
           onClick={() => onNewModelSelected("mixtral")}
-          className="flex items-center justify-center min-w-[200px] min-h-[150px] cursor-pointer duration-150"
+          className="flex items-center justify-center min-w-[190px] min-h-[150px] cursor-pointer duration-150"
           style={activeModel === "mixtral" ? {...boxStyle, ...activeStyle} : boxStyle}
         >
           <img
@@ -58,7 +58,7 @@ export const ModelSelection = ({activeModel, onModelSelected}: Props) => {
         {/*<div className={"text-3xl hidden lg:block " + FONT_BOLD.className}>X</div>*/}
         <div
           onClick={() => onNewModelSelected("llama3")}
-          className="flex items-center justify-center min-w-[200px] min-h-[150px] cursor-pointer duration-150"
+          className="flex items-center justify-center min-w-[190px] min-h-[150px] cursor-pointer duration-150"
           style={activeModel === "llama3" ? {...boxStyle, ...activeStyle} : boxStyle}
         >
           <img
@@ -69,7 +69,7 @@ export const ModelSelection = ({activeModel, onModelSelected}: Props) => {
         </div>
         <div
           onClick={() => onNewModelSelected("claude-3-5")}
-          className="flex items-center justify-center min-w-[200px] min-h-[150px] cursor-pointer duration-150"
+          className="flex items-center justify-center min-w-[190px] min-h-[150px] cursor-pointer duration-150"
           style={activeModel === "claude-3-5" ? {...boxStyle, ...activeStyle} : boxStyle}
         >
           <img
