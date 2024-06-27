@@ -12,6 +12,7 @@ import {ABI_DALLE} from "@/types/abis/dalle";
 import {ABI_GPT4} from "@/types/abis/gpt4";
 import {ABI_MISTRAL} from "@/types/abis/mistral";
 import ProgressBar from "@/components/ProgressBar";
+import {ABI_CLAUDE} from "@/types/abis/claude";
 
 
 const HTML_REGULAR =
@@ -88,12 +89,15 @@ export const Demo = () => {
         await handleDalleRequest(contract, input)
       } else if (model === "gpt-4") {
         contract = new Contract(process.env.NEXT_PUBLIC_GPT4_CONTRACT_ADDRESS || "", ABI_GPT4, signer)
-        await handleChatRequest(contract, input)
+        await handleChatRequest(contract, input, true)
       } else if (model === "mixtral") {
         contract = new Contract(process.env.NEXT_PUBLIC_MIXTRAL_CONTRACT_ADDRESS || "", ABI_MISTRAL, signer)
-        await handleChatRequest(contract, input)
+        await handleChatRequest(contract, input, true)
       } else if (model === "llama3") {
         contract = new Contract(process.env.NEXT_PUBLIC_LLAMA_CONTRACT_ADDRESS || "", ABI_MISTRAL, signer)
+        await handleChatRequest(contract, input, true)
+      } else if (model === "claude-3-5") {
+        contract = new Contract(process.env.NEXT_PUBLIC_CLAUDE_CONTRACT_ADDRESS || "", ABI_CLAUDE, signer)
         await handleChatRequest(contract, input)
       }
     } catch (e) {
@@ -157,7 +161,7 @@ export const Demo = () => {
       await new Promise(resolve => setTimeout(resolve, 1000))
     }
   }
-  const handleChatRequest = async (contract: Contract, input: string) => {
+  const handleChatRequest = async (contract: Contract, input: string, isLegacy?: boolean) => {
     const tx = await contract.startChat(input)
     const receipt = await tx.wait()
     if (!receipt || !receipt.status) return
@@ -165,7 +169,12 @@ export const Demo = () => {
     const chatId = getChatId(receipt, contract)
     if (chatId === undefined) return
     while (true) {
-      const newMessages: ChatMessage[] = await getContractMessages(contract, chatId);
+      let newMessages: ChatMessage[]
+      if (isLegacy) {
+        newMessages = await getLegacyContractMessages(contract, chatId);
+      } else {
+        newMessages = await getContractMessages(contract, chatId);
+      }
       if (newMessages && newMessages.length >= 2) {
         const lastMessage = newMessages.at(-1)
         if (lastMessage) {
@@ -199,6 +208,26 @@ export const Demo = () => {
   }
 
   async function getContractMessages(
+    contract: Contract,
+    chatId: number,
+  ): Promise<ChatMessage[]> {
+    const messages = await contract.getMessageHistory(chatId)
+    const newMessages: ChatMessage[] = []
+    messages.forEach((message: any, i: number) => {
+      let content = message.content.toString()
+      console.log(message.content.toString())
+      if (content.startsWith("text,")) {
+        content = content.slice(5)
+      }
+      newMessages.push({
+        role: message.role,
+        content: content
+      })
+    })
+    return newMessages;
+  }
+
+  async function getLegacyContractMessages(
     contract: Contract,
     chatId: number,
   ): Promise<ChatMessage[]> {
@@ -364,6 +393,15 @@ export const Demo = () => {
               {model === "llama3" &&
                 <a
                   href={`https://explorer.galadriel.com/address/${process.env.NEXT_PUBLIC_MIXTRAL_CONTRACT_ADDRESS || ""}`}
+                  target="_blank"
+                  className="underline"
+                >
+                  {(process.env.NEXT_PUBLIC_LLAMA_CONTRACT_ADDRESS || "").slice(0, 12)}...
+                </a>
+              }
+              {model === "claude-3-5" &&
+                <a
+                  href={`https://explorer.galadriel.com/address/${process.env.NEXT_PUBLIC_CLAUDE_CONTRACT_ADDRESS || ""}`}
                   target="_blank"
                   className="underline"
                 >
