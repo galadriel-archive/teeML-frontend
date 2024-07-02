@@ -9,10 +9,8 @@ import {FONT, FONT_BOLD} from "@/fonts/fonts";
 import {AiOutlineLoading3Quarters} from "react-icons/ai";
 import ContentEditable from "react-contenteditable";
 import {ABI_DALLE} from "@/types/abis/dalle";
-import {ABI_GPT4} from "@/types/abis/gpt4";
-import {ABI_MISTRAL} from "@/types/abis/mistral";
 import ProgressBar from "@/components/ProgressBar";
-import {ABI_CLAUDE} from "@/types/abis/claude";
+import {ABI_CHAT} from "@/types/abis/claude";
 
 
 const HTML_REGULAR =
@@ -88,16 +86,16 @@ export const Demo = () => {
         contract = new Contract(process.env.NEXT_PUBLIC_DALLE_CONTRACT_ADDRESS || "", ABI_DALLE, signer)
         await handleDalleRequest(contract, input)
       } else if (model === "gpt-4") {
-        contract = new Contract(process.env.NEXT_PUBLIC_GPT4_CONTRACT_ADDRESS || "", ABI_GPT4, signer)
-        await handleChatRequest(contract, input, true)
+        contract = new Contract(process.env.NEXT_PUBLIC_GPT4_CONTRACT_ADDRESS || "", ABI_CHAT, signer)
+        await handleChatRequest(contract, input)
       } else if (model === "mixtral") {
-        contract = new Contract(process.env.NEXT_PUBLIC_MIXTRAL_CONTRACT_ADDRESS || "", ABI_MISTRAL, signer)
-        await handleChatRequest(contract, input, true)
+        contract = new Contract(process.env.NEXT_PUBLIC_MIXTRAL_CONTRACT_ADDRESS || "", ABI_CHAT, signer)
+        await handleChatRequest(contract, input)
       } else if (model === "llama3") {
-        contract = new Contract(process.env.NEXT_PUBLIC_LLAMA_CONTRACT_ADDRESS || "", ABI_MISTRAL, signer)
-        await handleChatRequest(contract, input, true)
+        contract = new Contract(process.env.NEXT_PUBLIC_LLAMA_CONTRACT_ADDRESS || "", ABI_CHAT, signer)
+        await handleChatRequest(contract, input)
       } else if (model === "claude-3-5") {
-        contract = new Contract(process.env.NEXT_PUBLIC_CLAUDE_CONTRACT_ADDRESS || "", ABI_CLAUDE, signer)
+        contract = new Contract(process.env.NEXT_PUBLIC_CLAUDE_CONTRACT_ADDRESS || "", ABI_CHAT, signer)
         await handleChatRequest(contract, input)
       }
     } catch (e) {
@@ -161,7 +159,7 @@ export const Demo = () => {
       await new Promise(resolve => setTimeout(resolve, 1000))
     }
   }
-  const handleChatRequest = async (contract: Contract, input: string, isLegacy?: boolean) => {
+  const handleChatRequest = async (contract: Contract, input: string) => {
     const tx = await contract.startChat(input)
     const receipt = await tx.wait()
     if (!receipt || !receipt.status) return
@@ -169,12 +167,7 @@ export const Demo = () => {
     const chatId = getChatId(receipt, contract)
     if (chatId === undefined) return
     while (true) {
-      let newMessages: ChatMessage[]
-      if (isLegacy) {
-        newMessages = await getLegacyContractMessages(contract, chatId);
-      } else {
-        newMessages = await getContractMessages(contract, chatId);
-      }
+      const newMessages: ChatMessage[] = await getContractMessages(contract, chatId);
       if (newMessages && newMessages.length >= 2) {
         const lastMessage = newMessages.at(-1)
         if (lastMessage) {
@@ -214,36 +207,13 @@ export const Demo = () => {
     const messages = await contract.getMessageHistory(chatId)
     const newMessages: ChatMessage[] = []
     messages.forEach((message: any, i: number) => {
-      let content = message.content.toString()
-      console.log(message.content.toString())
-      if (content.startsWith("text,")) {
-        content = content.slice(5)
-      }
       newMessages.push({
         role: message.role,
-        content: content
+        content: message.content[0][1],
       })
     })
     return newMessages;
   }
-
-  async function getLegacyContractMessages(
-    contract: Contract,
-    chatId: number,
-  ): Promise<ChatMessage[]> {
-    const messages = await contract.getMessageHistoryContents(chatId)
-    const roles = await contract.getMessageHistoryRoles(chatId)
-
-    const newMessages: ChatMessage[] = []
-    messages.forEach((message: any, i: number) => {
-      newMessages.push({
-        role: roles[i],
-        content: messages[i]
-      })
-    })
-    return newMessages;
-  }
-
 
   return (
     <div className="flex flex-col w-full items-start gap-8">
