@@ -1,4 +1,4 @@
-export const ABI_CLAUDE = [
+export const ABI_CHAT = [
   {
     "inputs": [
       {
