@@ -85,14 +85,14 @@ export const Demo = () => {
       if (model === "dalle") {
         contract = new Contract(process.env.NEXT_PUBLIC_DALLE_CONTRACT_ADDRESS || "", ABI_DALLE, signer)
         await handleDalleRequest(contract, input)
-      } else if (model === "gpt-4") {
-        contract = new Contract(process.env.NEXT_PUBLIC_GPT4_CONTRACT_ADDRESS || "", ABI_CHAT, signer)
+      } else if (model === "gpt-4o") {
+        contract = new Contract(process.env.NEXT_PUBLIC_GPT4O_CONTRACT_ADDRESS || "", ABI_CHAT, signer)
         await handleChatRequest(contract, input)
-      } else if (model === "mixtral") {
-        contract = new Contract(process.env.NEXT_PUBLIC_MIXTRAL_CONTRACT_ADDRESS || "", ABI_CHAT, signer)
+      } else if (model === "llama3-8b") {
+        contract = new Contract(process.env.NEXT_PUBLIC_LLAMA31_8B_CONTRACT_ADDRESS || "", ABI_CHAT, signer)
         await handleChatRequest(contract, input)
-      } else if (model === "llama3") {
-        contract = new Contract(process.env.NEXT_PUBLIC_LLAMA_CONTRACT_ADDRESS || "", ABI_CHAT, signer)
+      } else if (model === "llama3-70b") {
+        contract = new Contract(process.env.NEXT_PUBLIC_LLAMA31_70B_CONTRACT_ADDRESS || "", ABI_CHAT, signer)
         await handleChatRequest(contract, input)
       } else if (model === "claude-3-5") {
         contract = new Contract(process.env.NEXT_PUBLIC_CLAUDE_CONTRACT_ADDRESS || "", ABI_CHAT, signer)
@@ -342,31 +342,31 @@ export const Demo = () => {
                   {(process.env.NEXT_PUBLIC_DALLE_CONTRACT_ADDRESS || "").slice(0, 15)}...
                 </a>
               }
-              {model === "gpt-4" &&
+              {model === "gpt-4o" &&
                 <a
-                  href={`https://explorer.galadriel.com/address/${process.env.NEXT_PUBLIC_GPT4_CONTRACT_ADDRESS || ""}`}
+                  href={`https://explorer.galadriel.com/address/${process.env.NEXT_PUBLIC_GPT4O_CONTRACT_ADDRESS || ""}`}
                   target="_blank"
                   className="underline"
                 >
-                  {(process.env.NEXT_PUBLIC_GPT4_CONTRACT_ADDRESS || "").slice(0, 15)}...
+                  {(process.env.NEXT_PUBLIC_GPT4O_CONTRACT_ADDRESS || "").slice(0, 15)}...
                 </a>
               }
-              {model === "mixtral" &&
+              {model === "llama3-8b" &&
                 <a
                   href={`https://explorer.galadriel.com/address/${process.env.NEXT_PUBLIC_MIXTRAL_CONTRACT_ADDRESS || ""}`}
                   target="_blank"
                   className="underline"
                 >
-                  {(process.env.NEXT_PUBLIC_MIXTRAL_CONTRACT_ADDRESS || "").slice(0, 12)}...
+                  {(process.env.NEXT_PUBLIC_LLAMA31_8B_CONTRACT_ADDRESS || "").slice(0, 12)}...
                 </a>
               }
-              {model === "llama3" &&
+              {model === "llama3-70b" &&
                 <a
                   href={`https://explorer.galadriel.com/address/${process.env.NEXT_PUBLIC_MIXTRAL_CONTRACT_ADDRESS || ""}`}
                   target="_blank"
                   className="underline"
                 >
-                  {(process.env.NEXT_PUBLIC_LLAMA_CONTRACT_ADDRESS || "").slice(0, 12)}...
+                  {(process.env.NEXT_PUBLIC_LLAMA31_70B_CONTRACT_ADDRESS || "").slice(0, 12)}...
                 </a>
               }
               {model === "claude-3-5" &&
@@ -375,7 +375,7 @@ export const Demo = () => {
                   target="_blank"
                   className="underline"
                 >
-                  {(process.env.NEXT_PUBLIC_LLAMA_CONTRACT_ADDRESS || "").slice(0, 12)}...
+                  {(process.env.NEXT_PUBLIC_CLAUDE_CONTRACT_ADDRESS || "").slice(0, 12)}...
                 </a>
               }
             </div>

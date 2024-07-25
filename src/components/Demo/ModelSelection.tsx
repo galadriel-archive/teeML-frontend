@@ -35,36 +35,38 @@ export const ModelSelection = ({activeModel, onModelSelected}: Props) => {
         </div>
         {/*<div className={"text-3xl hidden lg:block " + FONT_BOLD.className}>X</div>*/}
         <div
-          onClick={() => onNewModelSelected("gpt-4")}
+          onClick={() => onNewModelSelected("gpt-4o")}
           className="flex items-center justify-center min-w-[190px] min-h-[150px] cursor-pointer duration-150"
-          style={activeModel === "gpt-4" ? {...boxStyle, ...activeStyle} : boxStyle}
+          style={activeModel === "gpt-4o" ? {...boxStyle, ...activeStyle} : boxStyle}
         >
           <img
-            src="/models/gpt4.svg"
+            src="/models/gpt4o.svg"
             alt="gpt-4"
+            className="max-w-[170px]"
           />
         </div>
         {/*<div className={"text-3xl hidden lg:block " + FONT_BOLD.className}>X</div>*/}
         <div
-          onClick={() => onNewModelSelected("mixtral")}
+          onClick={() => onNewModelSelected("llama3-8b")}
           className="flex items-center justify-center min-w-[190px] min-h-[150px] cursor-pointer duration-150"
-          style={activeModel === "mixtral" ? {...boxStyle, ...activeStyle} : boxStyle}
+          style={activeModel === "llama3-8b" ? {...boxStyle, ...activeStyle} : boxStyle}
         >
           <img
-            src="/models/groq.svg"
-            alt="Mistral"
-          />
-        </div>
-        {/*<div className={"text-3xl hidden lg:block " + FONT_BOLD.className}>X</div>*/}
-        <div
-          onClick={() => onNewModelSelected("llama3")}
-          className="flex items-center justify-center min-w-[190px] min-h-[150px] cursor-pointer duration-150"
-          style={activeModel === "llama3" ? {...boxStyle, ...activeStyle} : boxStyle}
-        >
-          <img
-            src="/models/llama3.svg"
+            src="/models/llama3-1-8b.svg"
             alt="Llama"
-            className="max-w-[138px]"
+            className="max-w-[150px]"
+          />
+        </div>
+        {/*<div className={"text-3xl hidden lg:block " + FONT_BOLD.className}>X</div>*/}
+        <div
+          onClick={() => onNewModelSelected("llama3-70b")}
+          className="flex items-center justify-center min-w-[190px] min-h-[150px] cursor-pointer duration-150"
+          style={activeModel === "llama3-70b" ? {...boxStyle, ...activeStyle} : boxStyle}
+        >
+          <img
+            src="/models/llama3-1-70b.svg"
+            alt="Llama"
+            className="max-w-[150px]"
           />
         </div>
         <div
