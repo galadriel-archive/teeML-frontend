@@ -353,7 +353,7 @@ export const Demo = () => {
               }
               {model === "llama3-8b" &&
                 <a
-                  href={`https://explorer.galadriel.com/address/${process.env.NEXT_PUBLIC_MIXTRAL_CONTRACT_ADDRESS || ""}`}
+                  href={`https://explorer.galadriel.com/address/${process.env.NEXT_PUBLIC_LLAMA31_8B_CONTRACT_ADDRESS || ""}`}
                   target="_blank"
                   className="underline"
                 >
@@ -362,7 +362,7 @@ export const Demo = () => {
               }
               {model === "llama3-70b" &&
                 <a
-                  href={`https://explorer.galadriel.com/address/${process.env.NEXT_PUBLIC_MIXTRAL_CONTRACT_ADDRESS || ""}`}
+                  href={`https://explorer.galadriel.com/address/${process.env.NEXT_PUBLIC_LLAMA31_70B_CONTRACT_ADDRESS || ""}`}
                   target="_blank"
                   className="underline"
                 >
